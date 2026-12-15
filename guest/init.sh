@@ -20,10 +20,6 @@ if [ ! -f "$RINGFENCE_MARKER_PATH" ]; then
     # Enable Git LFS.
     git lfs install
 
-    # Configure Git.
-    git config --global user.name "Jason Morley"
-    git config --global user.email "hello@jbmorley.co.uk"
-
     # Install mise.
     curl -fsSL https://mise.run | sh
     echo "eval \"\$(/home/ubuntu/.local/bin/mise activate bash)\"" >> ~/.bashrc
