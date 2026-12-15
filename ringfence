@@ -1,0 +1,35 @@
+#!/bin/bash
+
+# TODO: Support configuring disk and memory.
+
+ROOT_DIRECTORY="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
+GUEST_SCRIPTS_DIRECTORY="$ROOT_DIRECTORY/guest"
+
+PWD=`pwd | realpath`
+BASENAME=`basename "$PWD"`
+HASH=`printf '%s' "$PWD" | md5sum | awk '{print $1}'`
+IDENTIFIER="$BASENAME-$HASH"
+
+if multipass exec "$IDENTIFIER" echo true; then
+    echo "Started '$IDENTIFIER'."
+else
+    echo "Creating '$IDENTIFIER'..."
+    multipass launch \
+        --name "$IDENTIFIER" \
+        --disk 32G \
+        --mount "$GUEST_SCRIPTS_DIRECTORY":/home/ubuntu/scripts/guest \
+        --mount "$PWD":/home/ubuntu/work
+fi
+
+echo "Updating guest configuration..."
+multipass transfer ~/.config/helix/config.toml "$IDENTIFIER:/home/ubuntu/.config/helix/config.toml"
+multipass transfer ~/.config/helix/languages.toml "$IDENTIFIER:/home/ubuntu/.config/helix/languages.toml"
+
+echo "Updating..."
+multipass exec "$IDENTIFIER" "/home/ubuntu/scripts/guest/init.sh"
+
+echo "Starting shell on '$IDENTIFIER'..."
+multipass shell "$IDENTIFIER"
+
+echo "Stopping down '$IDENTIFIER'..."
+multipass stop "$IDENTIFIER"
