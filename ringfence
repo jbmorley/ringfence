@@ -5,10 +5,11 @@
 ROOT_DIRECTORY="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
 GUEST_SCRIPTS_DIRECTORY="$ROOT_DIRECTORY/guest"
 
+VERSION=1
 PWD=`pwd | realpath`
 BASENAME=`basename "$PWD"`
 HASH=`printf '%s' "$PWD" | md5sum | awk '{print $1}'`
-IDENTIFIER="$BASENAME-$HASH"
+IDENTIFIER="rf-v$VERSION-$BASENAME-$HASH"
 
 if multipass exec "$IDENTIFIER" echo true; then
     echo "Started '$IDENTIFIER'."
