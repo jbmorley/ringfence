@@ -1,6 +1,6 @@
 #!/bin/bash
 
-RINGFENCE_STATE_DIRECTORY=~/.state/ringfence
+RINGFENCE_STATE_DIRECTORY="$HOME/.state/ringfence"
 
 RINGFENCE_MARKER_PATH="$RINGFENCE_STATE_DIRECTORY/done"
 
@@ -37,7 +37,7 @@ if [ ! -f "$RINGFENCE_MARKER_PATH" ]; then
     # ~/.local/bin/claude
 
     # Ensure we open in the correct directory.
-    echo "cd ~/work" >> ~/.bashrc
+    echo "cd /home/ubuntu/work" >> ~/.bashrc
 
     # Mark that we're configured.
     touch "$RINGFENCE_MARKER_PATH"
@@ -45,7 +45,7 @@ if [ ! -f "$RINGFENCE_MARKER_PATH" ]; then
 fi
 
 # Install mise-based tools.
-cd "~/work"
+cd "$HOME/work"
 if [ -f "mise.toml" ]; then
     eval "$(/home/ubuntu/.local/bin/mise activate bash)"
     mise trust
