@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -e
+
 # TODO: Support configuring disk and memory.
 
 ROOT_DIRECTORY="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
@@ -14,20 +16,31 @@ IDENTIFIER="rf-v$VERSION-$BASENAME-$HASH"
 if multipass exec "$IDENTIFIER" echo true; then
     echo "Started '$IDENTIFIER'."
 else
+    USERID=`sudo stat -f '%u' "$PWD"`
+    GROUPID=`sudo stat -f '%g' "$PWD"`
+
     echo "Creating '$IDENTIFIER'..."
     multipass launch \
         --name "$IDENTIFIER" \
-        --disk 32G \
-        --mount "$GUEST_SCRIPTS_DIRECTORY":/home/ubuntu/scripts/guest \
-        --mount "$PWD":/home/ubuntu/work
+        --disk 32G
+    multipass mount --uid-map $USERID:1000 --gid-map $GROUPID:1000 "$PWD" "$IDENTIFIER":/home/ubuntu/work
 fi
 
+echo "Update the guest init script..."
+multipass transfer "$GUEST_SCRIPTS_DIRECTORY"/init.sh "$IDENTIFIER":/home/ubuntu/init.sh
+
 echo "Updating guest configuration..."
-multipass transfer ~/.config/helix/config.toml "$IDENTIFIER:/home/ubuntu/.config/helix/config.toml"
-multipass transfer ~/.config/helix/languages.toml "$IDENTIFIER:/home/ubuntu/.config/helix/languages.toml"
+if [ -f ~/.config/helix/config.toml ]; then
+    multipass exec "$IDENTIFIER" -- mkdir -p /home/ubuntu/.config/helix
+    multipass transfer ~/.config/helix/config.toml "$IDENTIFIER:/home/ubuntu/.config/helix/config.toml"
+fi
+if [ -f ~/.config/helix/languages.toml ]; then
+    multipass exec "$IDENTIFIER" -- mkdir -p /home/ubuntu/.config/helix
+    multipass transfer ~/.config/helix/languages.toml "$IDENTIFIER:/home/ubuntu/.config/helix/languages.toml"
+fi
 
 echo "Updating..."
-multipass exec "$IDENTIFIER" "/home/ubuntu/scripts/guest/init.sh"
+multipass exec "$IDENTIFIER" "/home/ubuntu/init.sh"
 
 echo "Starting shell on '$IDENTIFIER'..."
 multipass shell "$IDENTIFIER"
