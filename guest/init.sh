@@ -23,7 +23,6 @@ if [ ! -f "$RINGFENCE_MARKER_PATH" ]; then
     # Install mise.
     curl -fsSL https://mise.run | sh
     echo "eval \"\$(/home/ubuntu/.local/bin/mise activate bash)\"" >> ~/.bashrc
-    eval "$(/home/ubuntu/.local/bin/mise activate bash)"
 
     # claude-skills
     # pushd ~/Projects/claude-skills
@@ -48,6 +47,7 @@ fi
 # Install mise-based tools.
 cd "~/work"
 if [ -f "mise.toml" ]; then
+    eval "$(/home/ubuntu/.local/bin/mise activate bash)"
     mise trust
     mise install
 fi
