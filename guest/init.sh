@@ -15,7 +15,7 @@ sudo apt-get -y auto-remove
 if [ ! -f "$RINGFENCE_MARKER_PATH" ]; then
 
     # Install build dependencies.
-    sudo apt-get -y install build-essential git-lfs hx
+    sudo apt-get -y install build-essential git-lfs rename hx
 
     # Enable Git LFS.
     git lfs install
