@@ -45,8 +45,8 @@ if [ ! -f "$RINGFENCE_MARKER_PATH" ]; then
 fi
 
 # Install extra packages.
-if [ -f "requirements.txt" ]; then
-    xargs -a <(awk '! /^ *(#|$)/' requirements.txt) -r -- sudo apt-get install -y
+if [ -f "packages.txt" ]; then
+    xargs -a <(awk '! /^ *(#|$)/' packages.txt) -r -- sudo apt-get install -y
 fi
 
 # Install mise-based tools.
