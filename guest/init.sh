@@ -44,6 +44,11 @@ if [ ! -f "$RINGFENCE_MARKER_PATH" ]; then
 
 fi
 
+# Install extra packages.
+if [ -f "requirements.txt" ]; then
+    xargs -a <(awk '! /^ *(#|$)/' requirements.txt) -r -- sudo apt-get install -y
+fi
+
 # Install mise-based tools.
 cd "$HOME/work"
 if [ -f "mise.toml" ]; then
