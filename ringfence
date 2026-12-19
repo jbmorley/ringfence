@@ -2,10 +2,14 @@
 
 set -e
 
-# TODO: Support configuring disk and memory.
+RINGFENCE_STATE_DIRECTORY="$HOME/.state/ringfence"
+RINGFENCE_NAMES_DIRECTORY="$RINGFENCE_STATE_DIRECTORY/names"
 
 ROOT_DIRECTORY="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
 GUEST_SCRIPTS_DIRECTORY="$ROOT_DIRECTORY/guest"
+
+mkdir -p "$RINGFENCE_STATE_DIRECTORY"
+mkdir -p "$RINGFENCE_NAMES_DIRECTORY"
 
 VERSION=1
 PWD=`pwd | realpath`
@@ -30,6 +34,7 @@ fi
 function cleanup {
     echo "Stopping '$IDENTIFIER'..."
     multipass stop "$IDENTIFIER"
+    touch "$MULTIPASS_NAMES_DIRECTORY/$IDENTIFIER"
 }
 trap cleanup EXIT
 
