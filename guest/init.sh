@@ -56,3 +56,6 @@ if [ -f "mise.toml" ]; then
     mise trust
     mise install
 fi
+
+# Out-of-tree uv
+export UV_PROJECT_ENVIRONMENT="$HOME/.venv"
