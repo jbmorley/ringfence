@@ -26,6 +26,13 @@ else
     multipass mount --uid-map $USERID:1000 --gid-map $GROUPID:1000 "$PWD" "$IDENTIFIER":/home/ubuntu/work
 fi
 
+# Stop the guest on completion.
+function cleanup {
+    echo "Stopping '$IDENTIFIER'..."
+    multipass stop "$IDENTIFIER"
+}
+trap cleanup EXIT
+
 echo "Update the guest init script..."
 multipass transfer "$GUEST_SCRIPTS_DIRECTORY"/init.sh "$IDENTIFIER":/home/ubuntu/init.sh
 
@@ -44,6 +51,3 @@ multipass exec "$IDENTIFIER" "/home/ubuntu/init.sh"
 
 echo "Starting shell on '$IDENTIFIER'..."
 multipass shell "$IDENTIFIER"
-
-echo "Stopping down '$IDENTIFIER'..."
-multipass stop "$IDENTIFIER"
