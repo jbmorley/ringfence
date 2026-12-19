@@ -3,6 +3,9 @@
 RINGFENCE_STATE_DIRECTORY="$HOME/.state/ringfence"
 
 RINGFENCE_MARKER_PATH="$RINGFENCE_STATE_DIRECTORY/done"
+RINGFENCE_SETUP_MARKER_PATH="$RINGFENCE_STATE_DIRECTORY/setup-complete"
+
+WORK="$HOME/work"
 
 mkdir -p "$RINGFENCE_STATE_DIRECTORY"
 
@@ -44,13 +47,22 @@ if [ ! -f "$RINGFENCE_MARKER_PATH" ]; then
 
 fi
 
+# Run custom setup script.
+cd "$WORK"
+if [[ ! -f "$RINGFENCE_SETUP_MARKER_PATH" ]] && [[ -f "ringfence-setup.sh" ]]; then
+    echo "Running custom setup script..."
+    source "ringfence-setup.sh"
+    touch "$RINGFENCE_SETUP_MARKER_PATH"
+fi
+
 # Install extra packages.
+cd "$WORK"
 if [ -f "packages.txt" ]; then
     xargs -a <(awk '! /^ *(#|$)/' packages.txt) -r -- sudo apt-get install -y
 fi
 
 # Install mise-based tools.
-cd "$HOME/work"
+cd "$WORK"
 if [ -f "mise.toml" ]; then
     eval "$(/home/ubuntu/.local/bin/mise activate bash)"
     mise trust
