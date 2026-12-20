@@ -20,8 +20,6 @@ IDENTIFIER="rf-v$VERSION-$BASENAME-$HASH"
 if multipass exec "$IDENTIFIER" echo true; then
     echo "Started '$IDENTIFIER'."
 else
-    USERID=`sudo stat -f '%u' "$PWD"`
-    GROUPID=`sudo stat -f '%g' "$PWD"`
     DISK=32GB
     MEMORY=1GB
     if [ -f "ringfence.json" ]; then
@@ -34,7 +32,21 @@ else
         --name "$IDENTIFIER" \
         --disk "$DISK" \
         --memory "$MEMORY"
-    multipass mount --uid-map $USERID:1000 --gid-map $GROUPID:1000 "$PWD" "$IDENTIFIER":/home/ubuntu/work
+
+    MOUNTS=()
+    MOUNTS+=("$PWD")
+
+    while IFS= read -r mount; do
+        MOUNTS+=("${mount/#\~/$HOME}")
+    done < <(jq -r '.mounts[]' "ringfence.json")
+
+    for mount in "${MOUNTS[@]}"; do
+        echo "Mounting '$mount'..."
+        USERID=`sudo stat -f '%u' "$mount"`
+        GROUPID=`sudo stat -f '%g' "$mount"`
+        multipass mount --uid-map $USERID:1000 --gid-map $GROUPID:1000 "$mount" "$IDENTIFIER:/mnt/$mount"
+    done
+
 fi
 
 function cleanup {
@@ -58,7 +70,7 @@ if [ -f ~/.config/helix/languages.toml ]; then
 fi
 
 echo "Updating..."
-multipass exec "$IDENTIFIER" "/home/ubuntu/init.sh"
+multipass exec "$IDENTIFIER" -- "/home/ubuntu/init.sh" "$PWD"
 
 echo "Starting shell on '$IDENTIFIER'..."
 multipass shell "$IDENTIFIER"

@@ -41,10 +41,17 @@ Ringfence currently provides a few different mechanisms to tailor the VM and gue
 
   ```json
     {
-        "disk": "5GB", /* default 5GB */
-        "memory": "32GB"  /* default 1GB */
+        "disk": "5GB",
+        "memory": "32GB",
+        "mounts": [
+            "~/Projects/download-github-releases"
+        ]
     }
   ```
+
+  - `disk` –- disk size; defaults to `5GB`
+  - `memory` -- memory size; defaults to `1GB`
+  - `mounts` -- list of additional paths to mount into the guest
 
 - `ringfence-setup.sh` -- executed in the guest on first-run
 
