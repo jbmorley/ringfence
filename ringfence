@@ -30,11 +30,10 @@ else
     multipass mount --uid-map $USERID:1000 --gid-map $GROUPID:1000 "$PWD" "$IDENTIFIER":/home/ubuntu/work
 fi
 
-# Stop the guest on completion.
 function cleanup {
     echo "Stopping '$IDENTIFIER'..."
     multipass stop "$IDENTIFIER"
-    touch "$MULTIPASS_NAMES_DIRECTORY/$IDENTIFIER"
+    touch "$RINGFENCE_NAMES_DIRECTORY/$IDENTIFIER"
 }
 trap cleanup EXIT
 
