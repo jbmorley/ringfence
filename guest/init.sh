@@ -41,8 +41,8 @@ if [ ! -f "$RINGFENCE_MARKER_PATH" ]; then
     # cd ~/"Projects/$PROJECT"
     # ~/.local/bin/claude
 
-    # Ensure we open in the correct directory.
-    echo "cd /home/ubuntu/work" >> ~/.bashrc
+    echo "cd \"$WORK\"" >> ~/.bashrc
+    echo "PS1='🟠 \\W\\$ '" >> ~/.bashrc
 
     # Mark that we're configured.
     touch "$RINGFENCE_MARKER_PATH"
