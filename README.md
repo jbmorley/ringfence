@@ -57,6 +57,10 @@ Ringfence currently provides a few different mechanisms to tailor the VM and gue
 
   This will probably be rolled into `ringfence.json` in the future.
 
+- `packages.txt` -- apt packages to install into the guest on first-run
+
+  This will probably be rolled into `ringfence.json` in the future.
+
 Configuration for guest-side tooling is copied in from the host every time a new Multipass VM is started using by running the `ringfence` command, ensuring they match the host at the beginning of the session. They are not mounted into the guest to prevent the guest from modifying them and affecting host behaviour or that of other sessions.
 
 ## Wish List
