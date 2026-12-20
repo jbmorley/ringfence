@@ -22,11 +22,18 @@ if multipass exec "$IDENTIFIER" echo true; then
 else
     USERID=`sudo stat -f '%u' "$PWD"`
     GROUPID=`sudo stat -f '%g' "$PWD"`
+    DISK=32GB
+    MEMORY=1GB
+    if [ -f "ringfence.json" ]; then
+        DISK=$(jq -r ".disk // \"$DISK\"" "ringfence.json")
+        MEMORY=$(jq -r ".memory // \"$MEMORY\"" "ringfence.json")
+    fi
 
     echo "Creating '$IDENTIFIER'..."
     multipass launch \
         --name "$IDENTIFIER" \
-        --disk 32G
+        --disk "$DISK" \
+        --memory "$MEMORY"
     multipass mount --uid-map $USERID:1000 --gid-map $GROUPID:1000 "$PWD" "$IDENTIFIER":/home/ubuntu/work
 fi
 
