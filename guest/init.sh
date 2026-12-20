@@ -13,6 +13,16 @@ mkdir -p "$RINGFENCE_STATE_DIRECTORY"
 
 if [ ! -f "$RINGFENCE_MARKER_PATH" ]; then
 
+    sudo tee /etc/netplan/60-mtu.yaml >/dev/null <<'EOF'
+network:
+    version: 2
+    ethernets:
+        eth0:
+            mtu: 1360
+EOF
+    sudo chmod 600 /etc/netplan/60-mtu.yaml
+    sudo netplan apply
+
     # Update and install build dependencies.
     sudo apt-get -y update
     sudo apt-get -y install build-essential git-lfs rename hx
