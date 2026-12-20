@@ -19,6 +19,17 @@ You should not use Ringfence without reading the (small amount of) code and conv
   echo "PATH=\$PATH:`pwd`" >> ~/.zshrc
   ```
 
+## Usage
+
+```sh
+ringfence shell
+```
+
+Commands:
+
+- `shell` -- start a new Multipass VM (creating it if necessary), with the current working directory mounted
+- `reset` -- stop, delete, and purge all Multipass VMs created by Ringfence
+
 ## Philosophy
 
 (Expect this to evolve.)

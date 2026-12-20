@@ -11,6 +11,27 @@ GUEST_SCRIPTS_DIRECTORY="$ROOT_DIRECTORY/guest"
 mkdir -p "$RINGFENCE_STATE_DIRECTORY"
 mkdir -p "$RINGFENCE_NAMES_DIRECTORY"
 
+COMMAND="$1"
+
+case "$COMMAND" in
+    reset)
+        echo "Cleaning up all Multipass VMs..."
+        set +e
+        ls "$RINGFENCE_NAMES_DIRECTORY" | xargs -L1 multipass stop
+        ls "$RINGFENCE_NAMES_DIRECTORY" | xargs -L1 multipass delete
+        multipass purge
+        set -e
+        find "$RINGFENCE_NAMES_DIRECTORY" -type f -delete
+        exit
+        ;;
+    shell)
+        ;;
+    *)
+        echo "Unknown command '$COMMAND'."
+        exit 1
+        ;;
+esac
+
 VERSION=1
 PWD=`pwd | realpath`
 BASENAME=`basename "$PWD"`
