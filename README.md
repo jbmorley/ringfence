@@ -45,6 +45,9 @@ Ringfence currently provides a few different mechanisms to tailor the VM and gue
         "memory": "32GB",
         "mounts": [
             "~/Projects/download-github-releases"
+        ],
+        "packages": [
+            "cowsay"
         ]
     }
   ```
@@ -54,10 +57,6 @@ Ringfence currently provides a few different mechanisms to tailor the VM and gue
   - `mounts` -- list of additional paths to mount into the guest
 
 - `ringfence-setup.sh` -- executed in the guest on first-run
-
-  This will probably be rolled into `ringfence.json` in the future.
-
-- `packages.txt` -- apt packages to install into the guest on first-run
 
   This will probably be rolled into `ringfence.json` in the future.
 

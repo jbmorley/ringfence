@@ -68,10 +68,9 @@ if [[ ! -f "$RINGFENCE_SETUP_MARKER_PATH" ]] && [[ -f "ringfence-setup.sh" ]]; t
 fi
 
 # Install extra packages.
-cd "$WORK"
-if [ -f "packages.txt" ]; then
-    xargs -a <(awk '! /^ *(#|$)/' packages.txt) -r -- sudo apt-get install -y
-fi
+while IFS= read -r package; do
+    sudo apt install -y $package
+done < <(jq -r '.packages[]' "ringfence.json")
 
 # Install mise-based tools.
 cd "$WORK"
