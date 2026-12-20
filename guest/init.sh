@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -e
+
 RINGFENCE_STATE_DIRECTORY="$HOME/.state/ringfence"
 
 RINGFENCE_MARKER_PATH="$RINGFENCE_STATE_DIRECTORY/done"
