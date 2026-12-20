@@ -67,6 +67,5 @@ Configuration for guest-side tooling is copied in from the host every time a new
 
 - One-shot VMs that get deleted and purged immediately on shutdown
 - Reference-counted sessions (right now VMs shut down automatically on termination of the first shell)
-- Different background color or title indicator for ringfence sessions
 - Simple git wrapper that flags `commit` and remote operation commands
 - Isolate host-side commit from commit hooks

@@ -37,7 +37,7 @@ if [ ! -f "$RINGFENCE_MARKER_PATH" ]; then
     # ~/.local/bin/claude
 
     echo "cd \"$WORK\"" >> ~/.bashrc
-    echo "PS1='🟠 \\W\\$ '" >> ~/.bashrc
+    echo "PS1='⭕️ \\W\\$ '" >> ~/.bashrc
 
     # Mark that we're configured.
     touch "$RINGFENCE_MARKER_PATH"
