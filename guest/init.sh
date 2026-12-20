@@ -11,15 +11,10 @@ WORK="/mnt/$1"
 
 mkdir -p "$RINGFENCE_STATE_DIRECTORY"
 
-# Update packages.
-# We do this before everything else to ensure we're able to install our required tools.
-sudo apt-get -y update
-sudo apt-get -y upgrade
-sudo apt-get -y auto-remove
-
 if [ ! -f "$RINGFENCE_MARKER_PATH" ]; then
 
-    # Install build dependencies.
+    # Update and install build dependencies.
+    sudo apt-get -y update
     sudo apt-get -y install build-essential git-lfs rename hx
 
     # Enable Git LFS.
@@ -48,6 +43,11 @@ if [ ! -f "$RINGFENCE_MARKER_PATH" ]; then
     touch "$RINGFENCE_MARKER_PATH"
 
 fi
+
+# Update.
+sudo apt-get -y update
+sudo apt-get -y upgrade
+sudo apt-get -y auto-remove
 
 # Run custom setup script.
 cd "$WORK"
