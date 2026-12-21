@@ -7,7 +7,7 @@ RINGFENCE_STATE_DIRECTORY="$HOME/.state/ringfence"
 RINGFENCE_MARKER_PATH="$RINGFENCE_STATE_DIRECTORY/done"
 RINGFENCE_SETUP_MARKER_PATH="$RINGFENCE_STATE_DIRECTORY/setup-complete"
 
-WORK="/mnt/$1"
+WORK="$1"
 
 mkdir -p "$RINGFENCE_STATE_DIRECTORY"
 
@@ -28,12 +28,16 @@ EOF
     sudo apt-get -y update
     sudo apt-get -y install build-essential git-lfs rename hx
 
+    # Ensure we load ~/.ringfence_env in both interactive and non-interactive environments.
+    line='[ -f ~/.ringfence_env ] && . ~/.ringfence_env'
+    grep -qxF "$line" ~/.bashrc || sed -i "1i $line" ~/.bashrc
+
     # Enable Git LFS.
     git lfs install
 
     # Install mise.
     curl -fsSL https://mise.run | sh
-    echo "eval \"\$(/home/ubuntu/.local/bin/mise activate bash)\"" >> ~/.bashrc
+    echo "eval \"\$(/home/ubuntu/.local/bin/mise activate bash)\"" >> ~/.ringfence_env
 
     # claude-skills
     # pushd ~/Projects/claude-skills
@@ -69,9 +73,11 @@ if [[ ! -f "$RINGFENCE_SETUP_MARKER_PATH" ]] && [[ -f "ringfence-setup.sh" ]]; t
 fi
 
 # Install extra packages.
-while IFS= read -r package; do
-    sudo apt install -y $package
-done < <(jq -r '.packages[]' "ringfence.json")
+if [ -f "ringfence.json" ]; then
+    while IFS= read -r package; do
+        sudo apt install -y $package
+    done < <(jq -r '.packages[]' "ringfence.json")
+fi
 
 # Install mise-based tools.
 cd "$WORK"
