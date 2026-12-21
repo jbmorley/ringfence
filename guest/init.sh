@@ -13,12 +13,13 @@ mkdir -p "$RINGFENCE_STATE_DIRECTORY"
 
 if [ ! -f "$RINGFENCE_MARKER_PATH" ]; then
 
+    # TODO: Conditional with support for global settings.
     sudo tee /etc/netplan/60-mtu.yaml >/dev/null <<'EOF'
 network:
     version: 2
     ethernets:
         eth0:
-            mtu: 1360
+            mtu: 1300
 EOF
     sudo chmod 600 /etc/netplan/60-mtu.yaml
     sudo netplan apply
