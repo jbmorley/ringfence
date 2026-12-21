@@ -2,6 +2,10 @@
 
 Lightweight scripts for working with `multipass` for development
 
+> [!IMPORTANT]
+>
+> You probably don't want to use Ringfence yourself; it's designed for my specific use case and, as it grows, I can't shake the feeling that there's some  'not invented here' going on, especially as it gains ever more Docker Compose like features.
+
 ## Overview
 
 Ringfence is very much work-in-progress---it's a collection of scripts to help me use Canonical's [Multipass](https://canonical.com/multipass) to give me some level of isolation during local development. It is intentionally small, with minimal dependencies to discourage installing any unnecessary host-side tools.
