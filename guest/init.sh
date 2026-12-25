@@ -39,6 +39,9 @@ EOF
     curl -fsSL https://mise.run | sh
     echo "eval \"\$(/home/ubuntu/.local/bin/mise activate bash)\"" >> ~/.ringfence_env
 
+    # Out-of-tree uv
+    echo "export UV_PROJECT_ENVIRONMENT=\"\$HOME/.venv\"" >> ~/.ringfence_env
+
     # claude-skills
     # pushd ~/Projects/claude-skills
     # ./install.sh
@@ -86,6 +89,3 @@ if [ -f "mise.toml" ]; then
     mise trust
     mise install
 fi
-
-# Out-of-tree uv
-export UV_PROJECT_ENVIRONMENT="$HOME/.venv"
