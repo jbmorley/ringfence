@@ -1,6 +1,6 @@
 #!/bin/bash
 
-set -e
+set -eo pipefail
 
 RINGFENCE_STATE_DIRECTORY="$HOME/.state/ringfence"
 RINGFENCE_NAMES_DIRECTORY="$RINGFENCE_STATE_DIRECTORY/names"
@@ -40,7 +40,6 @@ function create_instance() {
 
     local mounts=()
     mounts+=("$PWD")
-
     while IFS= read -r mount; do
         mounts+=("${mount/#\~/$HOME}")
     done < <(jq -r '.mounts[]' "ringfence.json")
@@ -49,7 +48,7 @@ function create_instance() {
         echo "Mounting '$mount'..."
         USERID=`sudo stat -f '%u' "$mount"`
         GROUPID=`sudo stat -f '%g' "$mount"`
-        multipass mount --uid-map $USERID:1000 --gid-map $GROUPID:1000 "$mount" "$id:$mount"
+        multipass mount --uid-map $USERID:1000 --gid-map $GROUPID:1000 "${mount/#\~/$HOME}" "$id:${mount/#"$HOME"//home/ubuntu}"
     done
 }
 
@@ -87,7 +86,7 @@ function update_instance() {
     fi
 
     echo "Updating..."
-    multipass exec "$id" -- "/home/ubuntu/init.sh" "$PWD"
+    multipass exec "$id" -- "/home/ubuntu/init.sh" "${PWD/#"$HOME"//home/ubuntu}"
 }
 
 function prepare_instance() {
