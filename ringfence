@@ -85,6 +85,18 @@ function update_instance() {
         multipass transfer ~/.config/helix/languages.toml "$id:/home/ubuntu/.config/helix/languages.toml"
     fi
 
+    if [ -f "ringfence.json" ]; then
+        copies=$(jq -r '(.copy // [])[]' ringfence.json) || { echo "Failed to read copy from ringfence.json" >&2; exit 1; }
+        while IFS= read -r copy; do
+            [ -n "$copy" ] || continue
+            local host_path="${copy/#\~/$HOME}"
+            local guest_path="${copy/#\~//home/ubuntu}"
+            local guest_dir=`dirname "$guest_path"`
+            multipass exec "$id" -- mkdir -p "$guest_dir"
+            multipass transfer "$host_path" "$id:$guest_path"
+        done <<< "$copies"
+    fi
+
     echo "Updating..."
     multipass exec "$id" -- "/home/ubuntu/init.sh" "${PWD/#"$HOME"//home/ubuntu}"
 }
