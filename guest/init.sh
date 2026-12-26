@@ -60,6 +60,14 @@ EOF
             esac
         done <<< "$agents"
 
+        # Configure the path.
+        paths=$(jq -r '(.path // [])[]' ringfence.json) || { echo "Failed to read path from ringfence.json" >&2; exit 1; }
+        while IFS= read -r path; do
+            [ -n "$path" ] || continue
+            path="${path/#\~//home/ubuntu}"
+            echo "export PATH=\"\$PATH:$path\"" >> ~/.ringfence_env
+        done <<< "$paths"
+
     fi
 
     # claude-skills

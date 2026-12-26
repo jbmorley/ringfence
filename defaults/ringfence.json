@@ -3,5 +3,6 @@
     "memory": "1GB",
     "packages": [],
     "mounts": [],
+    "path": [],
     "agents": []
 }
