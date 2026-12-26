@@ -1,6 +1,6 @@
 #!/bin/bash
 
-set -e
+set -eo pipefail
 
 RINGFENCE_STATE_DIRECTORY="$HOME/.state/ringfence"
 
@@ -42,17 +42,30 @@ EOF
     # Out-of-tree uv
     echo "export UV_PROJECT_ENVIRONMENT=\"\$HOME/.venv\"" >> ~/.ringfence_env
 
+    if [ -f "ringfence.json" ]; then
+
+        # Optionally install coding agents.
+        agents=$(jq -r '(.agents // [])[]' ringfence.json) || { echo "Failed to read agents from ringfence.json" >&2; exit 1; }
+        while IFS= read -r agent; do
+            [ -n "$agent" ] || continue
+            case "$agent" in
+                claude)
+                    echo "Installing Claude Code..."
+                    curl -fsSL https://claude.ai/install.sh | bash
+                    ;;
+                *)
+                    echo "Unknown agent '$agent'." >&2
+                    exit 1
+                    ;;
+            esac
+        done <<< "$agents"
+
+    fi
+
     # claude-skills
     # pushd ~/Projects/claude-skills
     # ./install.sh
     # popd
-
-    # Claude.
-    # curl -fsSL https://claude.ai/install.sh | bash
-
-    # Run claude.
-    # cd ~/"Projects/$PROJECT"
-    # ~/.local/bin/claude
 
     echo "cd \"$WORK\"" >> ~/.bashrc
     echo "PS1='⭕️ \\W\\$ '" >> ~/.bashrc
